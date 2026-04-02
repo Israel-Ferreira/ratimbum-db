@@ -46,7 +46,7 @@ func (ch *CacheHandler) SetItem(rw http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ch.cache.SetItem(itemSchema.Key, itemSchema.Value, 5*time.Minute)
+	ch.cache.SetItem(itemSchema.Key, itemSchema.Value, 1*time.Minute)
 
 	rw.WriteHeader(http.StatusCreated)
 }
@@ -70,6 +70,8 @@ func (ch *CacheHandler) RemoveItem(rw http.ResponseWriter, r *http.Request) {
 
 	rw.WriteHeader(http.StatusNoContent)
 }
+
+
 
 func NewCacheHandler(cache *cache.Cache) *CacheHandler {
 	return &CacheHandler{

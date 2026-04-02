@@ -2,6 +2,7 @@ package cache
 
 import (
 	"fmt"
+	"log"
 	"sync"
 	"time"
 )
@@ -47,6 +48,7 @@ func (c *Cache) SetItem(key, value string, ttl time.Duration) {
 
 func (c *Cache) StartJanitor(interval time.Duration) {
 	go func() {
+		log.Println("Janitor RODANDO")
 		ticker := time.NewTicker(interval)
 
 		for range ticker.C {
@@ -88,8 +90,13 @@ func (c *Cache) Delete(key string) bool {
 }
 
 func NewCache() *Cache {
-	return &Cache{
+
+	cache := &Cache{
 		data: map[string]Item{},
 		mu:   sync.RWMutex{},
 	}
+
+	cache.StartJanitor(30 * time.Second)
+
+	return cache
 }

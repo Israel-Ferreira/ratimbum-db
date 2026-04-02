@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"os/signal"
 	"syscall"
-	"time"
 
 	"github.com/Israel-Ferreira/ratimbum-db/internal/api"
 	"github.com/Israel-Ferreira/ratimbum-db/internal/cache"
@@ -22,8 +21,6 @@ func main() {
 
 	cacheDb := cache.NewCache()
 
-	cacheDb.StartJanitor(5 * time.Minute)
-
 	cacheHandler := api.NewCacheHandler(cacheDb)
 
 	port := ":4590"
@@ -32,6 +29,8 @@ func main() {
 
 	mux.HandleFunc("GET /get-item", cacheHandler.GetItemFromCache)
 	mux.HandleFunc("POST /set-item", cacheHandler.SetItem)
+
+	mux.HandleFunc("DELETE /remove-item", cacheHandler.RemoveItem)
 
 	srv := http.Server{}
 	srv.Addr = port
